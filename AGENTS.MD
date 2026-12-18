@@ -1,1 +1,0 @@
-read CLAUDE.MD first
