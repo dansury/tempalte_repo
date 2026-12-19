@@ -1,6 +1,6 @@
 # Project rules
 
-- A fresh project’s first brief requires a one-time workflow choice. Follow setup via the index if no choice is recorded; do not run project setup when maintaining this template itself.
+- In a fresh project without a recorded specification workflow, start one-time setup via the index: use the first brief or ask for the goal if none exists. Skip setup when maintaining this template or working in an initialized project.
 - Read the full user brief. If code and its contract are known, skip the index; otherwise open [spec.md](spec.md), then only the relevant section, contract, code and tests. Read `TODO.md` only for resume/handoff.
 - For a new feature or changed boundary, consult [architecture](docs/architecture.md). A working MVP defaults to a modular monolith; a mockup stays a mockup.
 - For a behavior change, update the existing contract before implementation and the affected index row in the same change; remove obsolete entries. Reproduce the original failure and run the smallest regression. Use a dependency graph only for unresolved cross-module impact after local search.
