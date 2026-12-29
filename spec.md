@@ -12,6 +12,7 @@ Add one line per real module or distinct entry point: `Name — contract · code
 
 ## Delivery
 - [One-time setup](SETUP.MD)
+- [Security audit policy](docs/security-audit.md). Security audit: pending setup; last completed: none; next reminder: unset; interval: 30 days.
 
 ## Maintenance
 - New module or changed entry/contract/test path: update its row in the same change; delete dead links and retired rows. No index change for an internal fix with unchanged paths.

@@ -1,0 +1,19 @@
+# Security audit on demand
+
+Use [Cloudflare security-audit-skill](https://github.com/cloudflare/security-audit-skill) as the source of truth. No vendored copy, automatic install, GitHub Actions, pre-push audit or recurring paid job. Read the upstream README and SKILL.md only when an audit is relevant; check the current compatible revision and use one fixed revision throughout an approved run.
+
+## When to offer it
+
+- **Design:** for a real product, identify actors, trust boundaries, data and security invariants in the existing specification. Offer the upstream threat-model draft workflow if these need a dedicated document. The owner reviews the assumptions.
+- **Before first production release:** propose a full unit review with independent verification and cross-unit passes. Retain its private baseline for later comparison.
+- **Sensitive changes:** propose a small diff review against the last baseline before merging changes to access rights, auth, tokens, payments, external APIs/webhooks, agent tool permissions, tenant isolation or other trust boundaries. Large changes across boundaries may need an incremental or full audit instead.
+- **Maintenance:** when planning work or a release, or when the index is already open and its reminder is due (default every 30 days), offer an incremental unit review of changed units using the private baseline (`--baseline` and `--stale-only`). Without a usable baseline, offer a full unit review. If no relevant code changed, advance the reminder without an audit. No separate scan at every session start.
+- **High stakes:** offer a second unit pass or a scoped six-phase audit only when justified by risk, unresolved findings or a need for sandboxed reproduction. Do not run these by default.
+
+The single status line in [spec.md](../spec.md#delivery) records last completed date/revision and next reminder (or not applicable). On proposing an audit, record the proposed/declined scope and next reminder there so another agent does not repeat the same offer. On deferral use the agreed date, otherwise 30 days; a materially new security boundary or first production release is a new trigger. On completion update the actual date/revision and next reminder. Do not count a declined, blocked or partial audit as complete. No reminders for pure mockups until they become real products. Reminders are surfaced during active repository work, not a calendar notification service.
+
+## Approval and execution
+
+1. Ask the owner before running any audit: state the reason, exact scope/revision, suggested mode, model, number of agents, expected time and a proposed maximum cost/token budget. For a full audit use the upstream `advise.cjs` preflight after reviewing and pinning the skill source in the isolated environment; no reviewers start before approval. Author estimates are indicative, not a budget: full medium repositories can take hours; diff and incremental reviews are cheaper.
+2. After approval, follow the current upstream workflow. Use an isolated disposable environment, read-only source, private output outside the checkout, no real secrets or production/customer data. Verify harness compatibility and prerequisites (Node.js, git, independent reviewers); do not disable host sandboxing as a workaround. Target-code execution requires the upstream offline OS sandbox and dummy fixtures; no production probes. Ask separately before external advisory lookups, dependency downloads, additional repositories or exceeding the agreed scope/budget.
+3. Keep reports, baseline and unresolved findings private, outside Git. Record only non-sensitive status in the index. Distinguish source evidence, independently checked findings and reproduced findings; report gaps honestly. Propose fixes and targeted regression tests in the existing workflow, not a second specification. The audit never replaces mandatory local pre-push verification.
